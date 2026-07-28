@@ -1,0 +1,36 @@
+# Code Owners for SCW Cloud Modules
+# This file defines who is responsible for reviewing changes to different parts of the codebase
+
+# Default owners for the entire repository
+* @scw-cloud-modules/maintainers
+
+# Core maintainers
+@scw-cloud-modules/maintainers @hdh
+
+# Module-specific owners
+/modules/s2s-vpn/ @scw-cloud-modules/networking-team
+/modules/vpc/ @scw-cloud-modules/networking-team
+/modules/kapsule/ @scw-cloud-modules/compute-team
+/modules/instance/ @scw-cloud-modules/compute-team
+/modules/load-balancer/ @scw-cloud-modules/networking-team
+/modules/object-storage/ @scw-cloud-modules/storage-team
+
+# Documentation
+/docs/ @scw-cloud-modules/maintainers
+/README.md @scw-cloud-modules/maintainers
+
+# Examples
+/examples/ @scw-cloud-modules/maintainers
+
+# Templates
+/templates/ @scw-cloud-modules/maintainers
+
+# Scripts
+/scripts/ @scw-cloud-modules/maintainers
+
+# GitHub Actions workflows
+/.github/workflows/ @scw-cloud-modules/maintainers
+
+# Configuration files
+/.tflint.hcl @scw-cloud-modules/maintainers
+/terraform.tfvars.example @scw-cloud-modules/maintainers

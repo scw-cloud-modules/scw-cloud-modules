@@ -1,0 +1,102 @@
+# Terraform Variables Example File
+# Copy this file to terraform.tfvars and fill in your actual values
+# cp terraform.tfvars.example terraform.tfvars
+
+# ==============================================================================
+# Scaleway Configuration
+# ==============================================================================
+
+# Your Scaleway project ID (found in Scaleway console)
+scaleway_project_id = "00000000-0000-0000-0000-000000000000"
+
+# Scaleway zone
+scaleway_zone       = "fr-par-1"
+
+# ==============================================================================
+# VPN Configuration
+# ==============================================================================
+
+# Public IP of your on-premises VPN gateway
+remote_peer_ip = "203.0.113.1"
+
+# Pre-shared key for VPN authentication (use a strong random key)
+# This is sensitive - never commit this file with real values to git!
+pre_shared_key = "your-super-secret-pre-shared-key-change-this"
+
+# ASN of the remote peer (default: 65000)
+remote_asn = 65000
+
+# ==============================================================================
+# Network Configuration
+# ==============================================================================
+
+# Local subnets to expose over VPN (Scaleway side)
+local_subnets = ["10.0.1.0/24"]
+
+# Remote subnets accessible over VPN (on-premises side)
+remote_subnets = ["192.168.1.0/24"]
+
+# ==============================================================================
+# Gateway Configuration
+# ==============================================================================
+
+# VPN gateway type: VGW-S (small), VGW-M (medium), VGW-L (large), VGW-XL (extra large)
+gateway_type = "VGW-S"
+
+# ==============================================================================
+# VPN Connection Settings
+# ==============================================================================
+
+# Initiation policy: "on_demand" or "always_on"
+initiation_policy = "on_demand"
+
+# Enable automatic route propagation
+enable_route_propagation = true
+
+# Enable BGP for dynamic routing (requires BGP configuration below)
+enable_bgp = false
+
+# ==============================================================================
+# BGP Configuration (only if enable_bgp = true)
+# ==============================================================================
+
+# BGP private IP for local side (Scaleway)
+bgp_private_ip = "169.254.0.1"
+
+# BGP private IP for peer side (on-premises)
+bgp_peer_private_ip = "169.254.0.2"
+
+# ==============================================================================
+# IKE/IPsec Configuration (Phase 1 & 2)
+# ==============================================================================
+
+# IKE (Phase 1) settings
+ike_encryption  = "aes-256-gcm"
+ike_integrity   = "sha384"
+ike_dh_group    = "group20"
+
+# ESP (Phase 2) settings
+esp_encryption  = "aes-256-gcm"
+esp_integrity   = "sha384"
+esp_dh_group    = "group20"
+
+# ==============================================================================
+# Tags
+# ==============================================================================
+
+tags = {
+  Environment = "production"
+  ManagedBy   = "terraform"
+  Project     = "s2s-vpn-example"
+}
+
+# ==============================================================================
+# Logging Configuration
+# ==============================================================================
+
+# Terraform log level: TRACE, DEBUG, INFO, WARN, ERROR
+# This variable is for documentation; actual logging is controlled by TF_LOG env var
+log_level = "INFO"
+
+# Enable detailed provider logs
+enable_detailed_logs = false

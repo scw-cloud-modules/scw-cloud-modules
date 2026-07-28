@@ -1,0 +1,107 @@
+# Terraform Variables Example File - Netherlands (nl-ams) Region
+# Copy this file to terraform.tfvars and fill in your actual values
+# cp terraform.tfvars.example terraform.tfvars
+
+# ==============================================================================
+# Scaleway Configuration
+# ==============================================================================
+
+# Your Scaleway project ID (found in Scaleway console)
+# Note: This should be the project ID that owns the logs endpoint: <project-id>
+scaleway_project_id = "ec2fccc4-a4ea-4abc-b24f-4563a536dce5"
+
+# Scaleway zone - Netherlands region
+scaleway_zone       = "nl-ams-1"
+
+# ==============================================================================
+# VPN Configuration
+# ==============================================================================
+
+# Public IP of your on-premises VPN gateway
+remote_peer_ip = "203.0.113.1"
+
+# Pre-shared key for VPN authentication (use a strong random key)
+# This is sensitive - never commit this file with real values to git!
+pre_shared_key = "your-strong-random-psk-here"
+
+# ASN of the remote peer (default: 65000)
+remote_asn = 65000
+
+# ==============================================================================
+# Network Configuration
+# ==============================================================================
+
+# Local subnets to expose over VPN (Scaleway side)
+local_subnets = ["10.0.1.0/24"]
+
+# Remote subnets accessible over VPN (on-premises side)
+remote_subnets = ["192.168.1.0/24"]
+
+# ==============================================================================
+# Gateway Configuration
+# ==============================================================================
+
+# VPN gateway type: VGW-S (small), VGW-M (medium), VGW-L (large), VGW-XL (extra large)
+gateway_type = "VGW-S"
+
+# ==============================================================================
+# VPN Connection Settings
+# ==============================================================================
+
+# Initiation policy: "customer_gateway" (on-premises initiates) or "vpn_gateway" (Scaleway initiates)
+initiation_policy = "customer_gateway"
+
+# Enable automatic route propagation
+enable_route_propagation = true
+
+# Enable BGP for dynamic routing (requires BGP configuration below)
+enable_bgp = false
+
+# ==============================================================================
+# BGP Configuration (only if enable_bgp = true)
+# ==============================================================================
+
+# BGP private IP for local side (Scaleway)
+bgp_private_ip = "169.254.0.1"
+
+# BGP private IP for peer side (on-premises)
+bgp_peer_private_ip = "169.254.0.2"
+
+# ==============================================================================
+# IKE/IPsec Configuration (Phase 1 & 2)
+# ==============================================================================
+# Valid values for DH groups: modp2048, modp3072, modp4096, modp6144, modp8192, ecp256, ecp384, ecp521
+# Valid values for encryption: aes128, aes256, aes128-gcm, aes256-gcm
+# Valid values for integrity: sha256, sha384, sha512
+
+# IKE (Phase 1) settings
+ike_encryption  = "aes256"
+ike_integrity   = "sha256"
+ike_dh_group    = "modp2048"
+
+# ESP (Phase 2) settings
+esp_encryption  = "aes256"
+esp_integrity   = "sha256"
+esp_dh_group    = "modp2048"
+
+# ==============================================================================
+# Tags
+# ==============================================================================
+
+tags = {
+  Environment = "production"
+  ManagedBy   = "terraform"
+  Project     = "s2s-vpn-nl-ams"
+  Region      = "nl-ams"
+}
+
+# ==============================================================================
+# Logging Configuration
+# ==============================================================================
+
+# Terraform log level: TRACE, DEBUG, INFO, WARN, ERROR
+# This variable is for documentation; actual logging is controlled by TF_LOG env var
+log_level = "INFO"
+
+# Enable detailed provider logs
+enable_detailed_logs = false
