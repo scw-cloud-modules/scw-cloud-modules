@@ -1,0 +1,101 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+.env*.local
+
+# Terraform specific
+*.tfstate
+*.tfstate.lock.info
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+*.tfvars.bak
+
+# Secrets and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.p7b
+*.p7m
+*.jks
+*.keystore
+credentials
+credentials.json
+service-account.json
+service-account-key.json
+*-key.json
+*-credentials.json
+
+# AWS
+.aws/credentials
+.aws/config
+
+# Scaleway
+.scaleway/
+scaleway-credentials.yaml
+
+# SSH keys
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.ppk
+
+# Kubeconfig
+kubeconfig
+kubeconfig.yaml
+kubeconfig.yml
+*.kubeconfig
+
+# Vault
+.vault-token
+vault-token
+
+# GPG
+*.gpg
+*.asc
+
+# Private keys
+*_rsa
+*_dsa
+*_ecdsa
+*_ed25519
+
+# Pre-shared keys and secrets
+psk.txt
+psk.key
+shared-secret.key
+secret.key
+secret.txt
+*.secret
+*.secrets
+
+# Log files with potential sensitive data
+*.log
+logs/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
